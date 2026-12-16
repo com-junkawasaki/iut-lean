@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-iut-lean-v1",
+  "ontologyApiName": "comJunkawasakiIutLean",
+  "ontologySha256": "0d7828edc1e99a63eb008951c2db9cac78cd74bf917d4135479528a368ef69ed",
+  "ontologyMetadataSha256": "b58a15e0f758c2f48effff6e0d44c1d9b4315cbccdcd424dc33ccf5c631a1b83",
+  "sdkTreeSha256": "ed9d9fe9e3cc02f00f7c616c3a56b630f05ffeb9c9322d1ffe49b68d8b16b7f9",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3910c0c052a7f10f98ae5fe631dc8e44ec9fabc666075cc6830b018088f6555f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c3e4c06abf20b3ce076d24c77bffb6b77f32da28d7d09dcd0ced12b05762cb71"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "be27960ad0be1665702bbf4147b28117ba2aa6d709b7e8c402baed828e216afb"
+    },
+    {
+      "path": "sdk/ontology/actions/linkMathematicalStructure.ts",
+      "sha256": "297b66a02abd35f28ceef3bbc2ac4a03c83728d6d0c07508c2622feb6bc48ab8"
+    },
+    {
+      "path": "sdk/ontology/actions/recordBuildArtifact.ts",
+      "sha256": "c5483c591ff2ba8a2febf7447ef1771087502937e0359b377fca4f21e074d6b4"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFormalizationUnit.ts",
+      "sha256": "515ff4c5a65262b2e9080ecf0856ab5725180464044799ee9028ee37e9b65126"
+    },
+    {
+      "path": "sdk/ontology/actions/trackConjectureProgress.ts",
+      "sha256": "67369d6e0c586a3977f08b0ef4e34a49da390e49ce4e9e4eaa9da748fdcc87d1"
+    },
+    {
+      "path": "sdk/ontology/actions/updateProofStatus.ts",
+      "sha256": "db67194fb0810efa978293e09c9837d83780ef78224a9ab51b3f3d2affe79729"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1e842391ef285175299d9cfb2d34df3e0459b7f9c12eef4f8ed86a67382dde33"
+    },
+    {
+      "path": "sdk/ontology/objects/BuildArtifact.ts",
+      "sha256": "250509fa2852c2c6c40923f26309c2a265f62f88532b3bd76eba1c0075ad29ec"
+    },
+    {
+      "path": "sdk/ontology/objects/ConjectureTarget.ts",
+      "sha256": "b1e9c1c1833c1548b756962aa303b28bca01f2ddc7225dc1209b5ecaffb13d88"
+    },
+    {
+      "path": "sdk/ontology/objects/LeanFormalizationUnit.ts",
+      "sha256": "f478cc9eb0f81bf97a510e68eeec639923eec0a153648fd1270dc1431d44c80b"
+    },
+    {
+      "path": "sdk/ontology/objects/MathematicalStructure.ts",
+      "sha256": "5094258eaa2278a2f5e1e9801beb359d3929df88db91dc181076715cb337216e"
+    },
+    {
+      "path": "sdk/ontology/objects/ProofDependencyEdge.ts",
+      "sha256": "7b7fef2f3347a6938136f3796f8bc41bd002f2919daa5a9f4053dc55a77e37e0"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "fb90ee1bec60ed3c7de15df47a96ae917269dcd9ddf53e044871cd7179781d45"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "0bad1ae6c16ff38949cebb1122b95546364ffe31b73045b2e9ee7e314a4f05bb"
+    },
+    {
+      "path": "sdk/ontology/objects/TheoremStatement.ts",
+      "sha256": "52c28a4f869072c1d13f0216fdc7c7e36a06ad3c16e345bcfdfff9ece0e46e20"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
