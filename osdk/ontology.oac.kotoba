@@ -1,0 +1,131 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/iut-lean
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.iutleananabeliangeometry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/iut-lean")
+  (:iri-base "https://itonami.cloud/ns/iut-lean-anabelian-geometry#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :iut-lean-anabelian-geometry/LeanFormalizationUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iut-lean-anabelian-geometry/entityId)
+    (:required [:iut-lean-anabelian-geometry/entityId :iut-lean-anabelian-geometry/filePath :iut-lean-anabelian-geometry/moduleNamespace :iut-lean-anabelian-geometry/hasSorry :iut-lean-anabelian-geometry/lineCount :iut-lean-anabelian-geometry/lastModified])
+    (:invariant "Every LeanFormalizationUnit must be linked to at least one MathematicalStructure, and every TheoremStatement must reference a valid Conjectu")
+    (:meaning "Ensures that all formalization artifacts maintain traceability to their underlying mathematical structures and conjecture targets within the"))
+
+  (class :iut-lean-anabelian-geometry/MathematicalStructure
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iut-lean-anabelian-geometry/entityId)
+    (:required [:iut-lean-anabelian-geometry/entityId :iut-lean-anabelian-geometry/structureName :iut-lean-anabelian-geometry/mathematicalDomain :iut-lean-anabelian-geometry/isCoreObject :iut-lean-anabelian-geometry/definitionCount :iut-lean-anabelian-geometry/theoremCount])
+    (:invariant "The dependsOnModule link type must not form cycles; transitiveDepth must be non-negative and bounded by the total number of formalization un")
+    (:meaning "Maintains the acyclic and complete dependency graph between formalization units, ensuring no circular imports exist and all dependencies are"))
+
+  (class :iut-lean-anabelian-geometry/ProofDependencyEdge
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iut-lean-anabelian-geometry/entityId)
+    (:required [:iut-lean-anabelian-geometry/entityId :iut-lean-anabelian-geometry/sourceModule :iut-lean-anabelian-geometry/targetModule :iut-lean-anabelian-geometry/dependencyType :iut-lean-anabelian-geometry/transitiveDepth :iut-lean-anabelian-geometry/isCircular])
+    (:invariant "The hasSorry property on LeanFormalizationUnit must be false for any unit linked to a TheoremStatement where isProven is true.")
+    (:meaning "Tracks and enforces the elimination of sorry placeholders across all formalization units, driving toward full proof completeness."))
+
+  (class :iut-lean-anabelian-geometry/TheoremStatement
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iut-lean-anabelian-geometry/entityId)
+    (:required [:iut-lean-anabelian-geometry/entityId :iut-lean-anabelian-geometry/theoremName :iut-lean-anabelian-geometry/hypothesisCount :iut-lean-anabelian-geometry/conclusionType :iut-lean-anabelian-geometry/isProven :iut-lean-anabelian-geometry/proofComplexity])
+    (:invariant "Each BuildArtifact must record a specific mathlibVersion and buildTimestamp; two artifacts with identical mathlibVersion and sourceUnit set")
+    (:meaning "Ensures that build artifacts are reproducible and traceable to specific mathlib versions and source code states."))
+
+  (class :iut-lean-anabelian-geometry/BuildArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iut-lean-anabelian-geometry/entityId)
+    (:required [:iut-lean-anabelian-geometry/entityId :iut-lean-anabelian-geometry/artifactPath :iut-lean-anabelian-geometry/buildStatus :iut-lean-anabelian-geometry/buildDurationSeconds :iut-lean-anabelian-geometry/mathlibVersion :iut-lean-anabelian-geometry/buildTimestamp])
+    (:invariant "formalizationProgress on ConjectureTarget must be in [0.0, 1.0]; isFullyFormalized must be true if and only if formalizationProgress equals")
+    (:meaning "Governs the measurement and reporting of formalization completeness for major conjectures like the ABC conjecture."))
+
+  (class :iut-lean-anabelian-geometry/ConjectureTarget
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iut-lean-anabelian-geometry/entityId)
+    (:required [:iut-lean-anabelian-geometry/entityId :iut-lean-anabelian-geometry/conjectureName :iut-lean-anabelian-geometry/proposer :iut-lean-anabelian-geometry/formalizationProgress :iut-lean-anabelian-geometry/isFullyFormalized :iut-lean-anabelian-geometry/relatedTheoremCount])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A major open conjecture or theorem that the repository aims to formalize, such as the ABC conjecture or inter-universal Teichmüller theory results."))
+
+  (relation :iut-lean-anabelian-geometry/containsMathematicalStructure
+    (:from :iut-lean-anabelian-geometry/LeanFormalizationUnit)
+    (:to :iut-lean-anabelian-geometry/MathematicalStructure)
+    (:foreign-key :iut-lean-anabelian-geometry/entityId))
+
+  (relation :iut-lean-anabelian-geometry/provesTheorem
+    (:from :iut-lean-anabelian-geometry/LeanFormalizationUnit)
+    (:to :iut-lean-anabelian-geometry/TheoremStatement)
+    (:foreign-key :iut-lean-anabelian-geometry/entityId))
+
+  (relation :iut-lean-anabelian-geometry/targetsConjecture
+    (:from :iut-lean-anabelian-geometry/TheoremStatement)
+    (:to :iut-lean-anabelian-geometry/ConjectureTarget)
+    (:foreign-key :iut-lean-anabelian-geometry/entityId))
+
+  (relation :iut-lean-anabelian-geometry/producesArtifact
+    (:from :iut-lean-anabelian-geometry/LeanFormalizationUnit)
+    (:to :iut-lean-anabelian-geometry/BuildArtifact)
+    (:foreign-key :iut-lean-anabelian-geometry/entityId))
+
+  (cross-relation :iut-lean-anabelian-geometry/iutLeanAnabelianGeometryToRepositoryAnchor
+    (:from :iut-lean-anabelian-geometry/LeanFormalizationUnit)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :iut-lean-anabelian-geometry/repositoryAnchorId))
+
+  (cross-relation :iut-lean-anabelian-geometry/iutLeanAnabelianGeometryToCanonicalParent
+    (:from :iut-lean-anabelian-geometry/LeanFormalizationUnit)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :iut-lean-anabelian-geometry/canonicalTargetId))
+
+  (action :iut-lean-anabelian-geometry/register-formalization-unit
+    (:target :iut-lean-anabelian-geometry/LeanFormalizationUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new Lean 4 source file as a formalization unit in the ontology, capturing its path, namespace, and initial sorry status."))
+
+  (action :iut-lean-anabelian-geometry/update-proof-status
+    (:target :iut-lean-anabelian-geometry/TheoremStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update whether a theorem is fully proven or still contains sorry placeholders, reflecting the current state of formalization progress."))
+
+  (action :iut-lean-anabelian-geometry/record-build-artifact
+    (:target :iut-lean-anabelian-geometry/BuildArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the output of a lake build execution, including status, duration, and mathlib version used."))
+
+  (action :iut-lean-anabelian-geometry/link-mathematical-structure
+    (:target :iut-lean-anabelian-geometry/LeanFormalizationUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Establish a relationship between a formalization unit and the mathematical structures it defines or proves about."))
+
+  (action :iut-lean-anabelian-geometry/track-conjecture-progress
+    (:target :iut-lean-anabelian-geometry/ConjectureTarget)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the formalization progress metric for a conjecture target based on newly registered theorems and their proof status."))
+
+)
